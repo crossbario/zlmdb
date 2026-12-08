@@ -194,8 +194,10 @@ Wheels are built using:
 The build matrix includes:
 
 * CPython 3.12, 3.13, 3.14, 3.15
-* PyPy 3.12 (glibc Linux and macOS)
 * Linux x86-64 and ARM64 (glibc and musl), macOS ARM64, Windows x86-64
+
+PyPy 3.12 is a design target but its wheels are temporarily deferred until
+NumPy 2.6 (NumPy has no released PyPy 3.12 wheel; see :doc:`../native-build`).
 
 See :doc:`../native-build` for the vendored LMDB, the build from source and
 cross-compilation.

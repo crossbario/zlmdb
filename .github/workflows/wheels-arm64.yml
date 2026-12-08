@@ -122,20 +122,11 @@ jobs:
             build_type: "official"
             python_versions: "cpy315"
 
-          # ============================================================
-          # PyPy ARM64 wheels (using custom manylinux images)
-          # ============================================================
-
-          # PyPy 3.12 - manylinux_2_36_aarch64 (Debian 12 Bookworm)
-          # PyPy is provisioned by uv (just build -> _get-spec -> pypy-3.12.15),
-          # which resolves to PyPy 8.0.1 / pp80 — not the system Debian pypy3.
-          - name: "pypy-3.12-manylinux_2_36_aarch64"
-            base_image: "debian:12"  # Simplified for zlmdb
-            manylinux_tag: "manylinux_2_36_aarch64"
-            glibc_version: "2.36"
-            python_impl: "pypy"
-            build_type: "simple"
-            python_versions: "pypy312"
+          # NOTE: PyPy ARM64 wheels are deferred until NumPy 2.6 ships binary
+          # PyPy 3.12 (pp80) wheels for aarch64. zLMDB hard-depends on NumPy,
+          # and no released NumPy has a PyPy 3.12 wheel (NumPy 2.5 ships none;
+          # the source-build fix landed only in NumPy main via numpy/numpy#32332,
+          # unreleased). Tracked in crossbario/autobahn-crossbar-fleet#37.
 
     steps:
       - name: Checkout code
@@ -356,8 +347,7 @@ jobs:
             base_image: "quay.io/pypa/musllinux_1_2_aarch64"
           - name: "cpython-3.15-musllinux_1_2_aarch64"
             base_image: "quay.io/pypa/musllinux_1_2_aarch64"
-          - name: "pypy-3.12-manylinux_2_36_aarch64"
-            base_image: "debian:12"
+          # PyPy ARM64 smoke-test deferred with the PyPy build above (NumPy 2.6).
 
     steps:
       - name: Checkout code

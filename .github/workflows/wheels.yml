@@ -151,7 +151,8 @@ jobs:
         if: matrix.platform == 'macos'
         run: |
           # Build binary wheels with compiled LMDB C sources via CFFI
-          # This builds wheels for ALL Python environments (CPython + PyPy)
+          # This builds wheels for ALL default ENVS (currently CPython only;
+          # PyPy 3.12 deferred until NumPy 2.6 ships PyPy wheels, fleet#37)
           just build-all
         shell: bash
 

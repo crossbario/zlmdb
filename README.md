@@ -115,7 +115,7 @@ management.
 -   \[x\] `just create [venv]` - Create Python venv (auto-detects system
     Python if no arg)
 -   \[x\] `just create-all` - Create all venvs (cpy315, cpy314, cpy313,
-    cpy312, pypy312)
+    cpy312)
 -   \[x\] `just version [venv]` - Show Python version
 -   \[x\] `just list-all` - List all available Python runtimes
 

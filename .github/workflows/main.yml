@@ -109,7 +109,8 @@ jobs:
 
     strategy:
       matrix:
-        python-env: [cpy312, cpy313, cpy314, cpy315, pypy312]
+        # pypy312 deferred until NumPy 2.6 ships PyPy 3.12 wheels (fleet#37)
+        python-env: [cpy312, cpy313, cpy314, cpy315]
 
     steps:
       - name: Checkout code

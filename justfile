@@ -30,7 +30,15 @@ export UV_CACHE_DIR := './.uv-cache'
 VENV_DIR := './.venvs'
 
 # Define supported Python environments
-ENVS := 'cpy315 cpy314 cpy313 cpy312 pypy312'
+#
+# PyPy 3.12 (pypy312) is temporarily NOT in the default matrix: zLMDB
+# hard-depends on NumPy, and no released NumPy ships a PyPy 3.12 (pp80) wheel
+# (NumPy 2.5 ships no PyPy wheels; the source-build fix landed only in NumPy
+# main via numpy/numpy#32332, unreleased). Re-add `pypy312` once NumPy 2.6
+# ships PyPy 3.12 wheels for x86-64 and ARM64. The `_get-spec` mapping below
+# is kept so `just test pypy312` works manually for that validation.
+# Tracked in crossbario/autobahn-crossbar-fleet#37.
+ENVS := 'cpy315 cpy314 cpy313 cpy312'
 
 # Package version files, kept in sync (CalVer YY.M.PATCH[.devN], PEP 440).
 PY_VERSION_FILE := 'src/zlmdb/_version.py'
@@ -75,7 +83,8 @@ _get-spec short_name:
         cpy314t) echo "cpython-3.14t";; # CPython 3.14 free-threaded (no-GIL); reserved for #124 Part 2
         cpy313)  echo "cpython-3.13";;
         cpy312)  echo "cpython-3.12";;
-        pypy312) echo "pypy-3.12.15";;  # PyPy 8.0.1 = pp80 ABI; pinned on purpose ("3.12.15" alone does not disambiguate 8.0/pp80 vs 8.1/pp81, and cryptography ships pp80 only)
+        pypy312) echo "pypy-3.12.15";;  # PyPy 8.0.1 = pp80 ABI; pinned on purpose ("3.12.15" alone does not disambiguate 8.0/pp80 vs 8.1/pp81). NOT in default ENVS yet (NumPy has no released PyPy 3.12 wheel; see ENVS note) — kept for manual `just test pypy312`
+
         *)       echo "Unknown environment: {{short_name}}" >&2; exit 1;;
     esac
 
