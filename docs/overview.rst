@@ -112,8 +112,10 @@ Easy Installation and Deployment
 zlmdb is designed to be **batteries included** with **zero system dependencies**:
 
 **Binary Wheels for All Platforms**
-   - **CPython**: 3.11, 3.12, 3.13, 3.14 (including 3.14t free-threaded)
-   - **PyPy**: 3.11
+   - **CPython**: 3.12, 3.13, 3.14, 3.15 (including 3.14t free-threaded)
+   - **PyPy**: 3.12 is a design target, but wheels are temporarily deferred
+     until NumPy 2.6 (NumPy has no released PyPy 3.12 wheel; see
+     :doc:`native-build`)
    - **Linux**: x86-64 (manylinux_2_34) and ARM64 (manylinux_2_28)
    - **macOS**: ARM64 (Apple Silicon)
    - **Windows**: x86-64

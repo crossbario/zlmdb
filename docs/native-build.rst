@@ -156,16 +156,26 @@ zLMDB publishes binary wheels for:
      - Python
    * - Linux, glibc (``manylinux_2_28``)
      - x86-64, ARM64
-     - CPython 3.11-3.14, PyPy 3.11
+     - CPython 3.12-3.15
    * - Linux, musl (``musllinux_1_2``, e.g. Alpine)
      - x86-64, ARM64
-     - CPython 3.11-3.14
+     - CPython 3.12-3.15
    * - macOS 15+ (``macosx_15_0``)
      - ARM64
-     - CPython 3.11-3.14, PyPy 3.11
+     - CPython 3.12-3.15
    * - Windows
      - x86-64
-     - CPython 3.11-3.14
+     - CPython 3.12-3.15
+
+.. note::
+
+   PyPy 3.12 wheels are temporarily **not** built or shipped. zLMDB
+   hard-depends on NumPy, and no released NumPy ships a PyPy 3.12 (``pp80``)
+   wheel: NumPy 2.5 ships no PyPy wheels at all, and the PyPy-3.12 source-build
+   fix landed only in NumPy ``main`` (`numpy/numpy#32332
+   <https://github.com/numpy/numpy/pull/32332>`__), which is unreleased. PyPy
+   3.12 wheels are re-added once NumPy 2.6 ships PyPy wheels for x86-64 and
+   ARM64. Tracked in crossbario/autobahn-crossbar-fleet#37.
 
 Linux wheels are built in the PyPA ``manylinux_2_28`` and ``musllinux_1_2``
 containers and repaired with ``auditwheel``. ARM64 Linux wheels are built

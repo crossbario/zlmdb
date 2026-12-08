@@ -29,14 +29,14 @@ jobs:
       artifact_windows_wheels: ${{ steps.check.outputs.artifact_windows_wheels }}
       artifact_source_dist: ${{ steps.check.outputs.artifact_source_dist }}
       artifact_manylinux_x86_64: ${{ steps.check.outputs.artifact_manylinux_x86_64 }}
-      artifact_arm64_cp311: ${{ steps.check.outputs.artifact_arm64_cp311 }}
+      artifact_arm64_cp315: ${{ steps.check.outputs.artifact_arm64_cp315 }}
       artifact_arm64_cp312: ${{ steps.check.outputs.artifact_arm64_cp312 }}
       artifact_arm64_cp313: ${{ steps.check.outputs.artifact_arm64_cp313 }}
       artifact_arm64_cp314: ${{ steps.check.outputs.artifact_arm64_cp314 }}
-      artifact_arm64_pypy311: ${{ steps.check.outputs.artifact_arm64_pypy311 }}
+      # PyPy 3.12 ARM64 artifact deferred until NumPy 2.6 ships PyPy wheels (fleet#37)
       # musllinux (Alpine / musl libc) wheels — CPython only. #126
       artifact_musllinux_x86_64: ${{ steps.check.outputs.artifact_musllinux_x86_64 }}
-      artifact_arm64_musl_cp311: ${{ steps.check.outputs.artifact_arm64_musl_cp311 }}
+      artifact_arm64_musl_cp315: ${{ steps.check.outputs.artifact_arm64_musl_cp315 }}
       artifact_arm64_musl_cp312: ${{ steps.check.outputs.artifact_arm64_musl_cp312 }}
       artifact_arm64_musl_cp313: ${{ steps.check.outputs.artifact_arm64_musl_cp313 }}
       artifact_arm64_musl_cp314: ${{ steps.check.outputs.artifact_arm64_musl_cp314 }}
@@ -152,13 +152,13 @@ jobs:
 
               // Query artifacts from wheels-arm64 workflow
               const wheelsArm64RunId = latestRuns['wheels-arm64']?.id;
-              core.setOutput('artifact_arm64_cp311', await findArtifact(wheelsArm64RunId, 'artifacts-arm64-cpython-3.11-manylinux_2_28_aarch64'));
+              core.setOutput('artifact_arm64_cp315', await findArtifact(wheelsArm64RunId, 'artifacts-arm64-cpython-3.15-manylinux_2_28_aarch64'));
               core.setOutput('artifact_arm64_cp312', await findArtifact(wheelsArm64RunId, 'artifacts-arm64-cpython-3.12-manylinux_2_28_aarch64'));
               core.setOutput('artifact_arm64_cp313', await findArtifact(wheelsArm64RunId, 'artifacts-arm64-cpython-3.13-manylinux_2_28_aarch64'));
               core.setOutput('artifact_arm64_cp314', await findArtifact(wheelsArm64RunId, 'artifacts-arm64-cpython-3.14-manylinux_2_28_aarch64'));
-              core.setOutput('artifact_arm64_pypy311', await findArtifact(wheelsArm64RunId, 'artifacts-arm64-pypy-3.11-manylinux_2_36_aarch64'));
+              // PyPy 3.12 ARM64 artifact deferred until NumPy 2.6 ships PyPy wheels (fleet#37)
               // musllinux aarch64 (CPython only) — #126
-              core.setOutput('artifact_arm64_musl_cp311', await findArtifact(wheelsArm64RunId, 'artifacts-arm64-cpython-3.11-musllinux_1_2_aarch64'));
+              core.setOutput('artifact_arm64_musl_cp315', await findArtifact(wheelsArm64RunId, 'artifacts-arm64-cpython-3.15-musllinux_1_2_aarch64'));
               core.setOutput('artifact_arm64_musl_cp312', await findArtifact(wheelsArm64RunId, 'artifacts-arm64-cpython-3.12-musllinux_1_2_aarch64'));
               core.setOutput('artifact_arm64_musl_cp313', await findArtifact(wheelsArm64RunId, 'artifacts-arm64-cpython-3.13-musllinux_1_2_aarch64'));
               core.setOutput('artifact_arm64_musl_cp314', await findArtifact(wheelsArm64RunId, 'artifacts-arm64-cpython-3.14-musllinux_1_2_aarch64'));
@@ -265,11 +265,11 @@ jobs:
           max-attempts: 5
           retry-delay: 30
 
-      - name: Download and verify ARM64 CPython 3.11 wheels
+      - name: Download and verify ARM64 CPython 3.15 wheels
         uses: wamp-proto/wamp-cicd/actions/download-artifact-verified@main
         with:
-          name: ${{ needs.check-workflows.outputs.artifact_arm64_cp311 }}
-          path: ${{ github.workspace }}/dist-arm64-cp311/
+          name: ${{ needs.check-workflows.outputs.artifact_arm64_cp315 }}
+          path: ${{ github.workspace }}/dist-arm64-cp315/
           run-id: ${{ needs.check-workflows.outputs.wheels_arm64_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           max-attempts: 5
@@ -305,21 +305,12 @@ jobs:
           max-attempts: 5
           retry-delay: 30
 
-      - name: Download and verify ARM64 PyPy 3.11 wheels
-        uses: wamp-proto/wamp-cicd/actions/download-artifact-verified@main
-        with:
-          name: ${{ needs.check-workflows.outputs.artifact_arm64_pypy311 }}
-          path: ${{ github.workspace }}/dist-arm64-pypy311/
-          run-id: ${{ needs.check-workflows.outputs.wheels_arm64_run_id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          max-attempts: 5
-          retry-delay: 30
 
-      - name: Download and verify ARM64 musllinux CPython 3.11 wheels
+      - name: Download and verify ARM64 musllinux CPython 3.15 wheels
         uses: wamp-proto/wamp-cicd/actions/download-artifact-verified@main
         with:
-          name: ${{ needs.check-workflows.outputs.artifact_arm64_musl_cp311 }}
-          path: ${{ github.workspace }}/dist-arm64-musl-cp311/
+          name: ${{ needs.check-workflows.outputs.artifact_arm64_musl_cp315 }}
+          path: ${{ github.workspace }}/dist-arm64-musl-cp315/
           run-id: ${{ needs.check-workflows.outputs.wheels_arm64_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           max-attempts: 5
@@ -432,13 +423,12 @@ jobs:
 
           # Verify all downloaded artifacts (use absolute paths for Docker-built artifacts)
           verify_directory "${{ github.workspace }}/dist-manylinux-x86_64" "manylinux x86_64 wheels"
-          verify_directory "${{ github.workspace }}/dist-arm64-cp311" "ARM64 CPython 3.11 wheels"
+          verify_directory "${{ github.workspace }}/dist-arm64-cp315" "ARM64 CPython 3.15 wheels"
           verify_directory "${{ github.workspace }}/dist-arm64-cp312" "ARM64 CPython 3.12 wheels"
           verify_directory "${{ github.workspace }}/dist-arm64-cp313" "ARM64 CPython 3.13 wheels"
           verify_directory "${{ github.workspace }}/dist-arm64-cp314" "ARM64 CPython 3.14 wheels"
-          verify_directory "${{ github.workspace }}/dist-arm64-pypy311" "ARM64 PyPy 3.11 wheels"
           verify_directory "${{ github.workspace }}/dist-musllinux-x86_64" "musllinux x86_64 wheels"
-          verify_directory "${{ github.workspace }}/dist-arm64-musl-cp311" "ARM64 musllinux CPython 3.11 wheels"
+          verify_directory "${{ github.workspace }}/dist-arm64-musl-cp315" "ARM64 musllinux CPython 3.15 wheels"
           verify_directory "${{ github.workspace }}/dist-arm64-musl-cp312" "ARM64 musllinux CPython 3.12 wheels"
           verify_directory "${{ github.workspace }}/dist-arm64-musl-cp313" "ARM64 musllinux CPython 3.13 wheels"
           verify_directory "${{ github.workspace }}/dist-arm64-musl-cp314" "ARM64 musllinux CPython 3.14 wheels"
@@ -505,30 +495,27 @@ jobs:
           mode: strict
           keep-metadata: true  # Keep CHECKSUMS for user verification
           targets: |
-            cpy311-linux-x86_64-manylinux_2_28
+            cpy315-linux-x86_64-manylinux_2_28
             cpy312-linux-x86_64-manylinux_2_28
             cpy313-linux-x86_64-manylinux_2_28
             cpy314-linux-x86_64-manylinux_2_28
-            pypy311-linux-x86_64-manylinux_2_28
-            cpy311-linux-aarch64-manylinux_2_28
+            cpy315-linux-aarch64-manylinux_2_28
             cpy312-linux-aarch64-manylinux_2_28
             cpy313-linux-aarch64-manylinux_2_28
             cpy314-linux-aarch64-manylinux_2_28
-            pypy311-linux-aarch64-manylinux_2_34
-            cpy311-linux-x86_64-musllinux_1_2
+            cpy315-linux-x86_64-musllinux_1_2
             cpy312-linux-x86_64-musllinux_1_2
             cpy313-linux-x86_64-musllinux_1_2
             cpy314-linux-x86_64-musllinux_1_2
-            cpy311-linux-aarch64-musllinux_1_2
+            cpy315-linux-aarch64-musllinux_1_2
             cpy312-linux-aarch64-musllinux_1_2
             cpy313-linux-aarch64-musllinux_1_2
             cpy314-linux-aarch64-musllinux_1_2
-            cpy311-macos-arm64
+            cpy315-macos-arm64
             cpy312-macos-arm64
             cpy313-macos-arm64
             cpy314-macos-arm64
-            pypy311-macos-arm64
-            cpy311-win-amd64
+            cpy315-win-amd64
             cpy312-win-amd64
             cpy313-win-amd64
             cpy314-win-amd64
@@ -571,8 +558,8 @@ jobs:
 
             Built wheels for:
             - Linux x86_64 (native + manylinux_2_34)
-            - Linux ARM64 (manylinux_2_28 + manylinux_2_36 for PyPy)
-            - Linux musllinux_1_2 x86_64 + ARM64 (Alpine / musl, CPython 3.11-3.14)
+            - Linux ARM64 (manylinux_2_28)
+            - Linux musllinux_1_2 x86_64 + ARM64 (Alpine / musl, CPython 3.12-3.15)
             - macOS ARM64
             - Windows x86_64
 
@@ -668,11 +655,11 @@ jobs:
           max-attempts: 5
           retry-delay: 30
 
-      - name: Download and verify ARM64 CPython 3.11 wheels
+      - name: Download and verify ARM64 CPython 3.15 wheels
         uses: wamp-proto/wamp-cicd/actions/download-artifact-verified@main
         with:
-          name: ${{ needs.check-workflows.outputs.artifact_arm64_cp311 }}
-          path: ${{ github.workspace }}/dist-arm64-cp311/
+          name: ${{ needs.check-workflows.outputs.artifact_arm64_cp315 }}
+          path: ${{ github.workspace }}/dist-arm64-cp315/
           run-id: ${{ needs.check-workflows.outputs.wheels_arm64_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           max-attempts: 5
@@ -708,21 +695,12 @@ jobs:
           max-attempts: 5
           retry-delay: 30
 
-      - name: Download and verify ARM64 PyPy 3.11 wheels
-        uses: wamp-proto/wamp-cicd/actions/download-artifact-verified@main
-        with:
-          name: ${{ needs.check-workflows.outputs.artifact_arm64_pypy311 }}
-          path: ${{ github.workspace }}/dist-arm64-pypy311/
-          run-id: ${{ needs.check-workflows.outputs.wheels_arm64_run_id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          max-attempts: 5
-          retry-delay: 30
 
-      - name: Download and verify ARM64 musllinux CPython 3.11 wheels
+      - name: Download and verify ARM64 musllinux CPython 3.15 wheels
         uses: wamp-proto/wamp-cicd/actions/download-artifact-verified@main
         with:
-          name: ${{ needs.check-workflows.outputs.artifact_arm64_musl_cp311 }}
-          path: ${{ github.workspace }}/dist-arm64-musl-cp311/
+          name: ${{ needs.check-workflows.outputs.artifact_arm64_musl_cp315 }}
+          path: ${{ github.workspace }}/dist-arm64-musl-cp315/
           run-id: ${{ needs.check-workflows.outputs.wheels_arm64_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           max-attempts: 5
@@ -835,13 +813,12 @@ jobs:
 
           # Verify all downloaded artifacts (use absolute paths for Docker-built artifacts)
           verify_directory "${{ github.workspace }}/dist-manylinux-x86_64" "manylinux x86_64 wheels"
-          verify_directory "${{ github.workspace }}/dist-arm64-cp311" "ARM64 CPython 3.11 wheels"
+          verify_directory "${{ github.workspace }}/dist-arm64-cp315" "ARM64 CPython 3.15 wheels"
           verify_directory "${{ github.workspace }}/dist-arm64-cp312" "ARM64 CPython 3.12 wheels"
           verify_directory "${{ github.workspace }}/dist-arm64-cp313" "ARM64 CPython 3.13 wheels"
           verify_directory "${{ github.workspace }}/dist-arm64-cp314" "ARM64 CPython 3.14 wheels"
-          verify_directory "${{ github.workspace }}/dist-arm64-pypy311" "ARM64 PyPy 3.11 wheels"
           verify_directory "${{ github.workspace }}/dist-musllinux-x86_64" "musllinux x86_64 wheels"
-          verify_directory "${{ github.workspace }}/dist-arm64-musl-cp311" "ARM64 musllinux CPython 3.11 wheels"
+          verify_directory "${{ github.workspace }}/dist-arm64-musl-cp315" "ARM64 musllinux CPython 3.15 wheels"
           verify_directory "${{ github.workspace }}/dist-arm64-musl-cp312" "ARM64 musllinux CPython 3.12 wheels"
           verify_directory "${{ github.workspace }}/dist-arm64-musl-cp313" "ARM64 musllinux CPython 3.13 wheels"
           verify_directory "${{ github.workspace }}/dist-arm64-musl-cp314" "ARM64 musllinux CPython 3.14 wheels"
@@ -944,8 +921,8 @@ jobs:
 
           Built wheels for:
           - Linux x86_64 (native + manylinux_2_34)
-          - Linux ARM64 (manylinux_2_28 + manylinux_2_36 for PyPy)
-          - Linux musllinux_1_2 x86_64 + ARM64 (Alpine / musl, CPython 3.11-3.14)
+          - Linux ARM64 (manylinux_2_28)
+          - Linux musllinux_1_2 x86_64 + ARM64 (Alpine / musl, CPython 3.12-3.15)
           - macOS ARM64
           - Windows x86_64
 
@@ -992,30 +969,27 @@ jobs:
           mode: strict
           # keep-metadata: false (default - removes CHECKSUMS, build-info.txt etc for PyPI)
           targets: |
-            cpy311-linux-x86_64-manylinux_2_28
+            cpy315-linux-x86_64-manylinux_2_28
             cpy312-linux-x86_64-manylinux_2_28
             cpy313-linux-x86_64-manylinux_2_28
             cpy314-linux-x86_64-manylinux_2_28
-            pypy311-linux-x86_64-manylinux_2_28
-            cpy311-linux-aarch64-manylinux_2_28
+            cpy315-linux-aarch64-manylinux_2_28
             cpy312-linux-aarch64-manylinux_2_28
             cpy313-linux-aarch64-manylinux_2_28
             cpy314-linux-aarch64-manylinux_2_28
-            pypy311-linux-aarch64-manylinux_2_34
-            cpy311-linux-x86_64-musllinux_1_2
+            cpy315-linux-x86_64-musllinux_1_2
             cpy312-linux-x86_64-musllinux_1_2
             cpy313-linux-x86_64-musllinux_1_2
             cpy314-linux-x86_64-musllinux_1_2
-            cpy311-linux-aarch64-musllinux_1_2
+            cpy315-linux-aarch64-musllinux_1_2
             cpy312-linux-aarch64-musllinux_1_2
             cpy313-linux-aarch64-musllinux_1_2
             cpy314-linux-aarch64-musllinux_1_2
-            cpy311-macos-arm64
+            cpy315-macos-arm64
             cpy312-macos-arm64
             cpy313-macos-arm64
             cpy314-macos-arm64
-            pypy311-macos-arm64
-            cpy311-win-amd64
+            cpy315-win-amd64
             cpy312-win-amd64
             cpy313-win-amd64
             cpy314-win-amd64

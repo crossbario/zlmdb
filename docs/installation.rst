@@ -8,7 +8,7 @@ Requirements
 
 zLMDB supports:
 
-* Python 3.11+
+* Python 3.12+
 * CPython and PyPy
 * Linux (glibc and musl), macOS, Windows
 
@@ -22,8 +22,9 @@ The recommended way to install zLMDB is from PyPI using pip:
     pip install zlmdb
 
 zLMDB publishes binary wheels for Linux (glibc and musl, x86-64 and ARM64),
-macOS (ARM64) and Windows (x86-64), for CPython 3.11-3.14 and PyPy 3.11 (see
-:doc:`native-build` for the exact matrix). With a wheel, nothing is compiled
+macOS (ARM64) and Windows (x86-64), for CPython 3.12-3.15 (see
+:doc:`native-build` for the exact matrix; PyPy 3.12 wheels are deferred until
+NumPy 2.6 — see the note there). With a wheel, nothing is compiled
 at install time, and no system library is needed: LMDB and the FlatBuffers
 compiler ``flatc`` are inside the wheel.
 

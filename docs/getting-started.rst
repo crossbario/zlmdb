@@ -74,22 +74,6 @@ zlmdb provides native binary wheels for the following combinations:
      - OS
      - Architecture
      - Platform Tag
-   * - CPython 3.11
-     - Linux
-     - x86-64
-     - ``linux_x86_64``, ``manylinux_2_34_x86_64``
-   * - CPython 3.11
-     - Linux
-     - ARM64
-     - ``linux_aarch64``, ``manylinux_2_28_aarch64``
-   * - CPython 3.11
-     - macOS
-     - ARM64 (Apple Silicon)
-     - ``macosx_10_9_universal2``
-   * - CPython 3.11
-     - Windows
-     - x86-64
-     - ``win_amd64``
    * - CPython 3.12
      - Linux
      - x86-64
@@ -138,29 +122,42 @@ zlmdb provides native binary wheels for the following combinations:
      - Windows
      - x86-64
      - ``win_amd64``
-   * - PyPy 3.11
+   * - CPython 3.15
      - Linux
      - x86-64
      - ``linux_x86_64``, ``manylinux_2_34_x86_64``
-   * - PyPy 3.11
+   * - CPython 3.15
      - Linux
      - ARM64
-     - ``linux_aarch64``, ``manylinux_2_36_aarch64``
-   * - PyPy 3.11
+     - ``linux_aarch64``, ``manylinux_2_28_aarch64``
+   * - CPython 3.15
      - macOS
      - ARM64 (Apple Silicon)
-     - ``macosx_11_0_arm64``
+     - ``macosx_15_0_arm64``
+   * - CPython 3.15
+     - Windows
+     - x86-64
+     - ``win_amd64``
+
+.. note::
+   **PyPy 3.12 wheels are temporarily deferred.** zLMDB hard-depends on NumPy,
+   and no released NumPy ships a PyPy 3.12 (``pp80``) wheel: NumPy 2.5 ships no
+   PyPy wheels at all, and the PyPy-3.12 source-build fix landed only in NumPy
+   ``main`` (`numpy/numpy#32332 <https://github.com/numpy/numpy/pull/32332>`__),
+   which is unreleased. PyPy 3.12 wheels are re-added once NumPy 2.6 ships PyPy
+   wheels for x86-64 and ARM64. Tracked in
+   crossbario/autobahn-crossbar-fleet#37.
 
 .. note::
    **manylinux wheels** are portable across Linux distributions:
 
    - ``manylinux_2_28``: Compatible with glibc 2.28+ (RHEL 8+, Ubuntu 18.04+, Debian 10+)
    - ``manylinux_2_34``: Compatible with glibc 2.34+ (RHEL 9+, Ubuntu 22.04+, Debian 12+)
-   - ``manylinux_2_36``: Compatible with glibc 2.36+ (for PyPy ARM64 builds)
+   - ``manylinux_2_36``: Compatible with glibc 2.36+ (reserved for future PyPy ARM64 builds)
 
 .. note::
    **musllinux wheels** target musl-libc distributions (Alpine Linux and
-   Alpine-based containers), for **CPython 3.11–3.14** on **x86-64 and ARM64**:
+   Alpine-based containers), for **CPython 3.12–3.15** on **x86-64 and ARM64**:
 
    - ``musllinux_1_2_x86_64`` / ``musllinux_1_2_aarch64``: Compatible with
      musl 1.2+ (Alpine 3.12+).
@@ -189,7 +186,7 @@ zlmdb provides two wheel variants:
    - Works on RHEL 9+, Ubuntu 22.04+, Debian 12+, etc.
 
 3. **musl wheel** (``musllinux_1_2_x86_64``):
-   - For Alpine Linux and other musl-libc distributions (CPython 3.11–3.14)
+   - For Alpine Linux and other musl-libc distributions (CPython 3.12–3.15)
    - Recommended for Alpine-based containers
 
 **ARM64 (aarch64)**
@@ -197,8 +194,10 @@ zlmdb provides two wheel variants:
 zlmdb provides portable wheels built with Docker + QEMU:
 
 - ``manylinux_2_28_aarch64``: For CPython on ARM64 Linux
-- ``manylinux_2_36_aarch64``: For PyPy on ARM64 Linux
 - ``musllinux_1_2_aarch64``: For CPython on ARM64 Alpine / musl-libc Linux
+
+(``manylinux_2_36_aarch64`` is reserved for PyPy ARM64 wheels, currently
+deferred — see the note under the wheel-compatibility table above.)
 
 Tested on:
 
@@ -214,10 +213,10 @@ macOS
 
 zlmdb provides universal wheels for macOS on Apple Silicon:
 
-- ``macosx_10_9_universal2``: CPython 3.11 (compatible with macOS 10.9+)
-- ``macosx_10_13_universal2``: CPython 3.12 (compatible with macOS 10.13+)
-- ``macosx_15_0_arm64``: CPython 3.13/3.14 (requires macOS 15+)
-- ``macosx_11_0_arm64``: PyPy 3.11 (requires macOS 11+)
+- ``macosx_15_0_arm64``: CPython 3.12–3.15 (requires macOS 15+)
+
+(PyPy 3.12 macOS wheels are currently deferred — see the note under the
+wheel-compatibility table above.)
 
 .. note::
    Intel Macs are **not currently supported** with binary wheels. You can build from source if needed.
@@ -322,7 +321,17 @@ See the main `README.md <https://github.com/crossbario/zlmdb/blob/master/README.
 PyPy Installation
 -----------------
 
-zlmdb is optimized for PyPy through CFFI-based bindings:
+zlmdb is optimized for PyPy through CFFI-based bindings.
+
+.. note::
+   **PyPy 3.12 is temporarily not installable from PyPI.** zLMDB hard-depends
+   on NumPy, and no released NumPy ships a PyPy 3.12 (``pp80``) wheel (NumPy 2.5
+   ships no PyPy wheels; the source-build fix landed only in unreleased NumPy
+   ``main``, `numpy/numpy#32332
+   <https://github.com/numpy/numpy/pull/32332>`__). PyPy 3.12 support is
+   re-enabled once NumPy 2.6 ships PyPy wheels for x86-64 and ARM64 (tracked in
+   crossbario/autobahn-crossbar-fleet#37). The instructions below apply once
+   that lands.
 
 **Install PyPy** (if not already installed):
 
