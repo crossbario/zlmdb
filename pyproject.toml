@@ -50,14 +50,23 @@ dependencies = [
     "pynacl>=1.5.0",
     "pyyaml>=6.0",
     "txaio>=25.12.2",
-    "numpy>=1.24.1",
 ]
 
 [project.optional-dependencies]
+# NumPy: optional, enables the datetime64 timestamp ORM types (the
+# Map*Timestamp* classes). Plain LMDB and all non-timestamp ORM types work
+# without it. Install with `pip install zlmdb[numpy]`. See crossbario/zlmdb#224.
+numpy = [
+    "numpy>=1.24.1",
+]
+
 # Development dependencies
 dev = [
     "build>=1.0.0",
     "wheel>=0.36.2",
+    # The full test suite exercises the datetime64 timestamp ORM, so dev needs
+    # NumPy even though it is an optional runtime dependency (#224).
+    "numpy>=1.24.1",
     # Cap below 9.2: pytest 9.2.0 (2026-10-27) adds TestReport._id, which
     # pytest-forked 1.7.5 (latest release) cannot marshal, so every test run
     # with --forked (`just test-lmdb`, #169) fails with "EXITED with status 3".
