@@ -39,7 +39,24 @@ from time import time_ns
 try:
     import numpy as np
 except ImportError:
+    # NumPy is optional: it is only needed for the datetime64 timestamp ORM
+    # types (the Map*Timestamp* classes). Plain LMDB and all non-timestamp ORM
+    # types work without it. Bind ``np`` to a placeholder that raises a clear,
+    # actionable error on any attribute access, so timestamp features fail with
+    # guidance ("install zlmdb[numpy]") instead of an opaque NameError, while
+    # everything else keeps working. See crossbario/zlmdb#224.
+    from zlmdb.flatbuffers.compat import NumpyRequiredForThisFeature
+
     HAS_NUMPY = False
+
+    class _NumPyRequired:
+        def __getattr__(self, name):
+            raise NumpyRequiredForThisFeature(
+                "NumPy is required for zLMDB timestamp (numpy.datetime64) ORM "
+                "types; install it with: pip install zlmdb[numpy]"
+            )
+
+    np = _NumPyRequired()
 else:
     HAS_NUMPY = True
 
@@ -573,10 +590,7 @@ class _UuidBytes20Bytes20Uint8UuidKeysMixin(object):
         )
 
     def _serialize_key(self, key):
-        assert (
-            type(key) == tuple
-            and len(key) == 5
-        )
+        assert type(key) == tuple and len(key) == 5
         key1, key2, key3, key4, key5 = key
 
         if key1 is None:
@@ -1310,9 +1324,7 @@ class _StringSetValuesMixin(object):
         for v in value:
             assert v is None or type(v) == str
 
-        return b"\0".join(
-            [(item.encode("utf8") if item else b"") for item in value]
-        )
+        return b"\0".join([(item.encode("utf8") if item else b"") for item in value])
 
     def _deserialize_value(self, data):
         assert type(data) == bytes

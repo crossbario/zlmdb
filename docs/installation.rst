@@ -87,8 +87,21 @@ is installed from PyPI. Its Python dependencies include:
 * `cbor2 <https://cbor2.readthedocs.io/>`__ - for CBOR serialization
 * `txaio <https://txaio.readthedocs.io/>`__ - for the async framework
   abstraction
-* `numpy <https://numpy.org/>`__, `PyNaCl <https://pynacl.readthedocs.io/>`__,
+* `PyNaCl <https://pynacl.readthedocs.io/>`__,
   `PyYAML <https://pyyaml.org/>`__ and `click <https://click.palletsprojects.com/>`__
+
+`numpy <https://numpy.org/>`__ is an **optional** dependency: it is only needed
+for the ``datetime64`` timestamp ORM types (the ``Map*Timestamp*`` classes).
+Plain LMDB and all non-timestamp ORM types work without it. Install NumPy
+support with:
+
+.. code-block:: console
+
+    pip install zlmdb[numpy]
+
+Without NumPy, using a timestamp type raises ``NumpyRequiredForThisFeature``.
+This also lets pure-zLMDB deployments run NumPy-free (for example on PyPy 3.12,
+for which no released NumPy ships a wheel).
 
 The complete list is in ``pyproject.toml``.
 
