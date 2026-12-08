@@ -25,7 +25,7 @@ submodules:
 build:
   os: ubuntu-24.04
   tools:
-    python: "3.11"
+    python: "3.12"
   # Install system packages for spell checking and LMDB/CFFI build
   # (cmake: required to build the bundled flatc, without which no zlmdb wheel is built, #181)
   apt_packages:

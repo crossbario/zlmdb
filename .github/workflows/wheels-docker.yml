@@ -48,10 +48,10 @@ jobs:
 
           # musllinux_1_2 (Alpine / musl libc) wheels — CPython only.
           # The pypa musllinux image ships no PyPy under /opt/python, so we build
-          # cpy311-314 explicitly (not `build-all`, which includes pypy311). #126
+          # cpy312-315 explicitly (not `build-all`, which includes pypy312). #126
           - name: "musllinux_1_2_x86_64"
             base_image: "quay.io/pypa/musllinux_1_2_x86_64"
-            build_envs: "cpy311 cpy312 cpy313 cpy314"
+            build_envs: "cpy312 cpy313 cpy314 cpy315"
 
     steps:
       - name: Checkout code
@@ -208,7 +208,7 @@ jobs:
           # pip"). If pip is missing, re-expose a pypa /opt/python CPython (all of which
           # bundle pip). No-op on manylinux, where system python3 already has pip. #126
           if ! python3 -m pip --version >/dev/null 2>&1; then
-            for d in /opt/python/cp313-cp313/bin /opt/python/cp312-cp312/bin /opt/python/cp311-cp311/bin; do
+            for d in /opt/python/cp315-cp315/bin /opt/python/cp313-cp313/bin /opt/python/cp312-cp312/bin; do
               if [ -x "$d/python3" ] && "$d/python3" -m pip --version >/dev/null 2>&1; then
                 export PATH="$d:$PATH"
                 echo "==> Using $d/python3 for validation ($("$d/python3" --version))"

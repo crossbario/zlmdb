@@ -8,6 +8,14 @@ This document contains a reverse-chronological list of changes to zLMDB.
     For detailed release information including artifacts,
     see :doc:`releases`.
 
+26.12.1
+-------
+
+**Other**
+
+* Runtime support moves to **Python 3.12+**: drop CPython 3.11 and PyPy 3.11, add **CPython 3.15** and **PyPy 3.12**. ``requires-python`` is now ``>=3.12`` and the trove classifiers, ruff ``target-version``, the ``justfile`` environments (``ENVS``), the CI test matrix and all three wheel-build workflows (``wheels.yml``, ``wheels-docker.yml``, ``wheels-arm64.yml``) plus ``release.yml`` build and ship ``cpy312``/``cpy313``/``cpy314``/``cpy315`` and ``pypy312`` across manylinux, musllinux, macOS and Windows on x86-64 and ARM64. The last zLMDB release supporting CPython 3.11 / PyPy 3.11 is the 26.11.x line (#221)
+* PyPy is pinned to ``pypy-3.12.15`` = **PyPy 8.0.1 / pp80** (via uv): ``3.12.15`` alone does not disambiguate the PyPy 8.0/``pp80`` and 8.1/``pp81`` ABIs, so the exact release is pinned to keep the built wheel tag stable across GH CI, asgard1 and the dev PC. Part of the stack-wide Python 3.12 + CPython 3.15 + PyPy 8 propagation (crossbario/autobahn-crossbar-fleet#37; template landed in autobahn-python #1963) (#221)
+
 26.11.1
 -------
 

@@ -44,17 +44,8 @@ jobs:
           # CPython ARM64 wheels (using official PyPA manylinux images)
           # ============================================================
 
-          # CPython 3.11 - manylinux_2_28_aarch64 (glibc 2.28)
-          # Modern baseline (Debian 10+, Ubuntu 18.04+, RHEL 8+)
-          - name: "cpython-3.11-manylinux_2_28_aarch64"
-            base_image: "quay.io/pypa/manylinux_2_28_aarch64"
-            manylinux_tag: "manylinux_2_28_aarch64"
-            glibc_version: "2.28"
-            python_impl: "cpython"
-            build_type: "official"
-            python_versions: "cpy311"
-
           # CPython 3.12 - manylinux_2_28_aarch64 (glibc 2.28)
+          # Modern baseline (Debian 10+, Ubuntu 18.04+, RHEL 8+)
           - name: "cpython-3.12-manylinux_2_28_aarch64"
             base_image: "quay.io/pypa/manylinux_2_28_aarch64"
             manylinux_tag: "manylinux_2_28_aarch64"
@@ -81,21 +72,21 @@ jobs:
             build_type: "official"
             python_versions: "cpy314"
 
+          # CPython 3.15 - manylinux_2_28_aarch64 (glibc 2.28)
+          - name: "cpython-3.15-manylinux_2_28_aarch64"
+            base_image: "quay.io/pypa/manylinux_2_28_aarch64"
+            manylinux_tag: "manylinux_2_28_aarch64"
+            glibc_version: "2.28"
+            python_impl: "cpython"
+            build_type: "official"
+            python_versions: "cpy315"
+
           # ============================================================
           # CPython ARM64 musllinux wheels (Alpine / musl libc) — #126
           # Official PyPA musllinux_1_2 image; auditwheel auto-tags musllinux.
           # ============================================================
 
-          # CPython 3.11 - musllinux_1_2_aarch64 (musl libc)
-          - name: "cpython-3.11-musllinux_1_2_aarch64"
-            base_image: "quay.io/pypa/musllinux_1_2_aarch64"
-            manylinux_tag: "musllinux_1_2_aarch64"
-            glibc_version: "musl"
-            python_impl: "cpython"
-            build_type: "official"
-            python_versions: "cpy311"
-
-          # CPython 3.12 - musllinux_1_2_aarch64
+          # CPython 3.12 - musllinux_1_2_aarch64 (musl libc)
           - name: "cpython-3.12-musllinux_1_2_aarch64"
             base_image: "quay.io/pypa/musllinux_1_2_aarch64"
             manylinux_tag: "musllinux_1_2_aarch64"
@@ -122,18 +113,29 @@ jobs:
             build_type: "official"
             python_versions: "cpy314"
 
+          # CPython 3.15 - musllinux_1_2_aarch64
+          - name: "cpython-3.15-musllinux_1_2_aarch64"
+            base_image: "quay.io/pypa/musllinux_1_2_aarch64"
+            manylinux_tag: "musllinux_1_2_aarch64"
+            glibc_version: "musl"
+            python_impl: "cpython"
+            build_type: "official"
+            python_versions: "cpy315"
+
           # ============================================================
           # PyPy ARM64 wheels (using custom manylinux images)
           # ============================================================
 
-          # PyPy 3.11 - manylinux_2_36_aarch64 (Debian 12 Bookworm)
-          - name: "pypy-3.11-manylinux_2_36_aarch64"
+          # PyPy 3.12 - manylinux_2_36_aarch64 (Debian 12 Bookworm)
+          # PyPy is provisioned by uv (just build -> _get-spec -> pypy-3.12.15),
+          # which resolves to PyPy 8.0.1 / pp80 — not the system Debian pypy3.
+          - name: "pypy-3.12-manylinux_2_36_aarch64"
             base_image: "debian:12"  # Simplified for zlmdb
             manylinux_tag: "manylinux_2_36_aarch64"
             glibc_version: "2.36"
             python_impl: "pypy"
             build_type: "simple"
-            python_versions: "pypy311"
+            python_versions: "pypy312"
 
     steps:
       - name: Checkout code
@@ -338,23 +340,23 @@ jobs:
       fail-fast: false
       matrix:
         target:
-          - name: "cpython-3.11-manylinux_2_28_aarch64"
-            base_image: "quay.io/pypa/manylinux_2_28_aarch64"
           - name: "cpython-3.12-manylinux_2_28_aarch64"
             base_image: "quay.io/pypa/manylinux_2_28_aarch64"
           - name: "cpython-3.13-manylinux_2_28_aarch64"
             base_image: "quay.io/pypa/manylinux_2_28_aarch64"
           - name: "cpython-3.14-manylinux_2_28_aarch64"
             base_image: "quay.io/pypa/manylinux_2_28_aarch64"
-          - name: "cpython-3.11-musllinux_1_2_aarch64"
-            base_image: "quay.io/pypa/musllinux_1_2_aarch64"
+          - name: "cpython-3.15-manylinux_2_28_aarch64"
+            base_image: "quay.io/pypa/manylinux_2_28_aarch64"
           - name: "cpython-3.12-musllinux_1_2_aarch64"
             base_image: "quay.io/pypa/musllinux_1_2_aarch64"
           - name: "cpython-3.13-musllinux_1_2_aarch64"
             base_image: "quay.io/pypa/musllinux_1_2_aarch64"
           - name: "cpython-3.14-musllinux_1_2_aarch64"
             base_image: "quay.io/pypa/musllinux_1_2_aarch64"
-          - name: "pypy-3.11-manylinux_2_36_aarch64"
+          - name: "cpython-3.15-musllinux_1_2_aarch64"
+            base_image: "quay.io/pypa/musllinux_1_2_aarch64"
+          - name: "pypy-3.12-manylinux_2_36_aarch64"
             base_image: "debian:12"
 
     steps:

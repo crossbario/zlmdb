@@ -74,22 +74,6 @@ zlmdb provides native binary wheels for the following combinations:
      - OS
      - Architecture
      - Platform Tag
-   * - CPython 3.11
-     - Linux
-     - x86-64
-     - ``linux_x86_64``, ``manylinux_2_34_x86_64``
-   * - CPython 3.11
-     - Linux
-     - ARM64
-     - ``linux_aarch64``, ``manylinux_2_28_aarch64``
-   * - CPython 3.11
-     - macOS
-     - ARM64 (Apple Silicon)
-     - ``macosx_10_9_universal2``
-   * - CPython 3.11
-     - Windows
-     - x86-64
-     - ``win_amd64``
    * - CPython 3.12
      - Linux
      - x86-64
@@ -138,15 +122,31 @@ zlmdb provides native binary wheels for the following combinations:
      - Windows
      - x86-64
      - ``win_amd64``
-   * - PyPy 3.11
+   * - CPython 3.15
      - Linux
      - x86-64
      - ``linux_x86_64``, ``manylinux_2_34_x86_64``
-   * - PyPy 3.11
+   * - CPython 3.15
+     - Linux
+     - ARM64
+     - ``linux_aarch64``, ``manylinux_2_28_aarch64``
+   * - CPython 3.15
+     - macOS
+     - ARM64 (Apple Silicon)
+     - ``macosx_15_0_arm64``
+   * - CPython 3.15
+     - Windows
+     - x86-64
+     - ``win_amd64``
+   * - PyPy 3.12
+     - Linux
+     - x86-64
+     - ``linux_x86_64``, ``manylinux_2_34_x86_64``
+   * - PyPy 3.12
      - Linux
      - ARM64
      - ``linux_aarch64``, ``manylinux_2_36_aarch64``
-   * - PyPy 3.11
+   * - PyPy 3.12
      - macOS
      - ARM64 (Apple Silicon)
      - ``macosx_11_0_arm64``
@@ -160,7 +160,7 @@ zlmdb provides native binary wheels for the following combinations:
 
 .. note::
    **musllinux wheels** target musl-libc distributions (Alpine Linux and
-   Alpine-based containers), for **CPython 3.11–3.14** on **x86-64 and ARM64**:
+   Alpine-based containers), for **CPython 3.12–3.15** on **x86-64 and ARM64**:
 
    - ``musllinux_1_2_x86_64`` / ``musllinux_1_2_aarch64``: Compatible with
      musl 1.2+ (Alpine 3.12+).
@@ -189,7 +189,7 @@ zlmdb provides two wheel variants:
    - Works on RHEL 9+, Ubuntu 22.04+, Debian 12+, etc.
 
 3. **musl wheel** (``musllinux_1_2_x86_64``):
-   - For Alpine Linux and other musl-libc distributions (CPython 3.11–3.14)
+   - For Alpine Linux and other musl-libc distributions (CPython 3.12–3.15)
    - Recommended for Alpine-based containers
 
 **ARM64 (aarch64)**

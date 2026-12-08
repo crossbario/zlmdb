@@ -4,10 +4,10 @@ build-backend = "hatchling.build"
 
 [project]
 name = "zlmdb"
-version = "26.11.1"
+version = "26.12.1.dev1"
 description = "Object-relational zero-copy in-memory database layer for LMDB"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = "MIT"
 # Twine 6.2 validator (via pkginfo) still flags license-files as "unrecognized or malformed",
 # because it only understands the old-style License: field (Core Metadata 2.3).
@@ -24,10 +24,10 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Programming Language :: Python :: Implementation :: CPython",
     "Programming Language :: Python :: Implementation :: PyPy",
     "Topic :: Database",
@@ -194,7 +194,7 @@ extend-exclude = [".ai", ".autobahn-crossbar-ai", ".cicd", "deps/flatbuffers", "
 line-length = 88
 indent-width = 4
 
-target-version = "py311"  # Minimum supported Python version
+target-version = "py312"  # Minimum supported Python version
 
 [tool.ruff.lint]
 

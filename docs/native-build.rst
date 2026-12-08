@@ -156,16 +156,16 @@ zLMDB publishes binary wheels for:
      - Python
    * - Linux, glibc (``manylinux_2_28``)
      - x86-64, ARM64
-     - CPython 3.11-3.14, PyPy 3.11
+     - CPython 3.12-3.15, PyPy 3.12
    * - Linux, musl (``musllinux_1_2``, e.g. Alpine)
      - x86-64, ARM64
-     - CPython 3.11-3.14
+     - CPython 3.12-3.15
    * - macOS 15+ (``macosx_15_0``)
      - ARM64
-     - CPython 3.11-3.14, PyPy 3.11
+     - CPython 3.12-3.15, PyPy 3.12
    * - Windows
      - x86-64
-     - CPython 3.11-3.14
+     - CPython 3.12-3.15
 
 Linux wheels are built in the PyPA ``manylinux_2_28`` and ``musllinux_1_2``
 containers and repaired with ``auditwheel``. ARM64 Linux wheels are built

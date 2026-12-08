@@ -15,7 +15,7 @@ In addition to what CONTRIBUTING.md asks for, please include:
 
 Development is driven by [`just`](https://github.com/casey/just) and [`uv`](https://github.com/astral-sh/uv);
 run `just` to list all recipes. Every recipe takes the name of a managed virtual environment:
-`cpy314`, `cpy313`, `cpy312`, `cpy311` (CPython) or `pypy311` (PyPy).
+`cpy315`, `cpy314`, `cpy313`, `cpy312` (CPython) or `pypy312` (PyPy).
 
 zLMDB vendors LMDB and FlatBuffers as git submodules, so clone recursively:
 
@@ -31,11 +31,11 @@ just install-dev cpy314
 
 ```bash
 just test cpy314            # the test suite
-just test pypy311           # the same on PyPy
+just test pypy312           # the same on PyPy
 just check cpy314           # formatting, typing and the other checks
 ```
 
-**Supported runtimes:** CPython 3.11–3.14 and PyPy 3.11.
+**Supported runtimes:** CPython 3.12–3.15 and PyPy 3.12.
 
 The vendored FlatBuffers runtime is kept in lock-step with Autobahn|Python's (both are used together
 by Crossbar.io); change the two together.

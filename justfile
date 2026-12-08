@@ -30,7 +30,7 @@ export UV_CACHE_DIR := './.uv-cache'
 VENV_DIR := './.venvs'
 
 # Define supported Python environments
-ENVS := 'cpy314 cpy313 cpy312 cpy311 pypy311'
+ENVS := 'cpy315 cpy314 cpy313 cpy312 pypy312'
 
 # Package version files, kept in sync (CalVer YY.M.PATCH[.devN], PEP 440).
 PY_VERSION_FILE := 'src/zlmdb/_version.py'
@@ -70,12 +70,12 @@ _get-spec short_name:
     #!/usr/bin/env bash
     set -e
     case {{short_name}} in
+        cpy315)  echo "cpython-3.15";;
         cpy314)  echo "cpython-3.14";;
         cpy314t) echo "cpython-3.14t";; # CPython 3.14 free-threaded (no-GIL); reserved for #124 Part 2
         cpy313)  echo "cpython-3.13";;
         cpy312)  echo "cpython-3.12";;
-        cpy311)  echo "cpython-3.11";;
-        pypy311) echo "pypy-3.11.15";;  # PyPy 7.3.23 = last pp73 ABI; pinned on purpose (PyPy 8.0 = new pp80 ABI)
+        pypy312) echo "pypy-3.12.15";;  # PyPy 8.0.1 = pp80 ABI; pinned on purpose ("3.12.15" alone does not disambiguate 8.0/pp80 vs 8.1/pp81, and cryptography ships pp80 only)
         *)       echo "Unknown environment: {{short_name}}" >&2; exit 1;;
     esac
 
@@ -702,7 +702,7 @@ test-wheel-install wheel_path:
 
     # Map the wheel's python tag to one of our env names, and pick the interpreter
     # exactly as `just create` does for that env: the same _get-spec (e.g. PyPy pinned
-    # to 3.11.15, the last pp73 ABI) and the same PATH without free-threaded CPython
+    # to 3.12.15 = PyPy 8.0.1, the pp80 ABI) and the same PATH without free-threaded CPython
     # dirs (manylinux images put e.g. cp314t ahead of cp314, #124).
     # Wheel format: {name}-{version}-{python tag}-{abi tag}-{platform tag}.whl
     # (a bash regex, not sed: BSD sed on macOS has no \| alternation)

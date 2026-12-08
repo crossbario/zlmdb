@@ -193,8 +193,8 @@ Wheels are built using:
 
 The build matrix includes:
 
-* CPython 3.11, 3.12, 3.13, 3.14
-* PyPy 3.11 (glibc Linux and macOS)
+* CPython 3.12, 3.13, 3.14, 3.15
+* PyPy 3.12 (glibc Linux and macOS)
 * Linux x86-64 and ARM64 (glibc and musl), macOS ARM64, Windows x86-64
 
 See :doc:`../native-build` for the vendored LMDB, the build from source and

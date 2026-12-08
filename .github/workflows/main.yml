@@ -109,7 +109,7 @@ jobs:
 
     strategy:
       matrix:
-        python-env: [cpy311, cpy312, cpy313, cpy314, pypy311]
+        python-env: [cpy312, cpy313, cpy314, cpy315, pypy312]
 
     steps:
       - name: Checkout code
