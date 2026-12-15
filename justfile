@@ -99,6 +99,18 @@ _check-venv-abi venv:
     VENV_NAME="{{ venv }}"
     VENV_PYTHON=$(just --quiet _get-venv-python "${VENV_NAME}")
     case "${VENV_NAME}" in
+        pypy312)
+            # zLMDB publishes PyPy 3.12 wheels for pp80 only (#226), matching cryptography's
+            # pp80-only policy. Assert the interpreter is PyPy 8.0 (pp80), not 8.1 (pp81): the
+            # build interpreter fixes the wheel's ABI tag. The ci/uv-downloads-pp80.json pin
+            # (see create recipe) makes uv resolve pypy-3.12.15 -> 8.0.1; this is the backstop
+            # if that pin is ever bypassed. EXT_SUFFIX is stdlib-only (no packaging dep).
+            EXT=$(${VENV_PYTHON} -c "import sysconfig; print(sysconfig.get_config_var('EXT_SUFFIX'))")
+            if [[ "${EXT}" != *pypy312-pp80* ]]; then
+                echo "ERROR: interpreter ABI mismatch for '${VENV_NAME}': EXT_SUFFIX='${EXT}', expected pypy312-pp80 (PyPy 8.0). Aborting." >&2
+                exit 1
+            fi
+            echo "==> ABI check OK: '${VENV_NAME}' EXT_SUFFIX ${EXT} (pp80)"; exit 0 ;;
         pypy*)  echo "==> ABI check skipped for '${VENV_NAME}' (PyPy)"; exit 0 ;;
         *t)     EXPECT_FT=1 ;;   # e.g. cpy314t -> free-threaded (no-GIL)
         *)      EXPECT_FT=0 ;;   # e.g. cpy314  -> GIL
@@ -110,6 +122,27 @@ _check-venv-abi venv:
         exit 1
     fi
     echo "==> ABI check OK: '${VENV_NAME}' interpreter free-threaded=${ACTUAL_FT} (expected ${EXPECT_FT})"
+
+# Pre-install the pypy312 interpreter pinned to PyPy 8.0.1 (pp80), independent of uv version
+# and cache, via a custom uv downloads-JSON. WHY: cryptography ships PyPy 3.12 wheels for pp80
+# only (no pp81), and zLMDB likewise publishes pp80-only native CFFI wheels (#226); but uv bakes
+# the pypy-3.12.15 -> PyPy-release map into its manifest, and uv >= 0.13.15 flipped it from 8.0.1
+# (pp80) to 8.1.1 (pp81) -- which would build native deps from source and emit pp81-tagged
+# wheels. HOW: ci/uv-downloads-pp80.json re-pins pypy-3.12.15 to the 8.0.1 artifact. The JSON
+# REPLACES uv's built-in manifest (does NOT merge), so it is applied ONLY to pypy specs here and
+# is never set globally (which would break every CPython leg). uv venv cannot take the flag, so
+# we pre-install the interpreter here; callers add --managed-python to uv venv so it reuses this
+# interpreter. No-op for non-pypy specs; idempotent (uv skips an already-installed slot).
+# EXIT: when cryptography ships pp81 PyPy 3.12 wheels, delete this recipe, its call sites,
+# ci/uv-downloads-pp80.json, and the pp80 assertion in _check-venv-abi.
+_pin-pypy-pp80 spec:
+    #!/usr/bin/env bash
+    set -e
+    if [[ "{{ spec }}" == pypy-* ]]; then
+        uv python install --managed-python \
+            --python-downloads-json-url "file://{{ justfile_directory() }}/ci/uv-downloads-pp80.json" \
+            "{{ spec }}"
+    fi
 
 # Internal helper that calculates and prints the system-matching venv name
 _get-system-venv-name:
@@ -235,7 +268,11 @@ create venv="":
         fi
         echo "==> Creating Python virtual environment '${VENV_NAME}' using ${PYTHON_SPEC}..."
         mkdir -p "{{ VENV_DIR }}"
-        PATH="${CREATE_PATH}" uv venv --seed --python "${PYTHON_SPEC}" "${VENV_PATH}"
+        # Pin pypy312 to PyPy 8.0.1 (pp80) regardless of uv version/cache; see _pin-pypy-pp80 (#226).
+        just --quiet _pin-pypy-pp80 "${PYTHON_SPEC}"
+        MANAGED_ARG=()
+        if [[ "${PYTHON_SPEC}" == pypy-* ]]; then MANAGED_ARG=(--managed-python); fi
+        PATH="${CREATE_PATH}" uv venv --seed "${MANAGED_ARG[@]}" --python "${PYTHON_SPEC}" "${VENV_PATH}"
         echo "==> Successfully created venv '${VENV_NAME}'."
     else
         echo "==> Python virtual environment '${VENV_NAME}' already exists."
@@ -731,7 +768,11 @@ test-wheel-install wheel_path:
     echo "Creating ephemeral venv with ${PYTHON_SPEC}..."
 
     mkdir -p "{{ VENV_DIR }}"
-    PATH="${CREATE_PATH}" uv venv --seed --python "${PYTHON_SPEC}" "${EPHEMERAL_PATH}"
+    # Pin pypy312 to PyPy 8.0.1 (pp80) regardless of uv version/cache; see _pin-pypy-pp80 (#226).
+    just --quiet _pin-pypy-pp80 "${PYTHON_SPEC}"
+    MANAGED_ARG=()
+    if [[ "${PYTHON_SPEC}" == pypy-* ]]; then MANAGED_ARG=(--managed-python); fi
+    PATH="${CREATE_PATH}" uv venv --seed "${MANAGED_ARG[@]}" --python "${PYTHON_SPEC}" "${EPHEMERAL_PATH}"
 
     if [[ "$OS" == "Windows_NT" ]]; then
         EPHEMERAL_PYTHON="${EPHEMERAL_PATH}/Scripts/python.exe"
